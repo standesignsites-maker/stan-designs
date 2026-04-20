@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stan Design Sites — Web Design, Fourways</title>
+  <meta name="description" content="Stan Design Sites — Professional website design for small to large businesses. Based in Fourways Crossing, Johannesburg." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS RESET & VARIABLES
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue-900: #050d1a;
+      --blue-800: #0a1628;
+      --blue-700: #0d2040;
+      --blue-600: #0f2d5e;
+      --blue-500: #1246a0;
+      --blue-400: #1a5fcf;
+      --blue-300: #3a82f7;
+      --blue-200: #7ab3fa;
+      --blue-100: #c8dffe;
+      --accent:   #2b7fff;
+      --accent-glow: rgba(43, 127, 255, 0.35);
+      --black:    #020509;
+      --white:    #f4f8ff;
+      --gray-100: #e8eef7;
+      --gray-400: #8fa3c2;
+      --gray-600: #4a6285;
+
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --nav-h: 72px;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--blue-900);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       STICKY NAV
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      background: rgba(5, 13, 26, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(43, 127, 255, 0.12);
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(1.25rem, 5vw, 3.5rem);
+      gap: 2rem;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .nav-logo-mark {
+      width: 34px; height: 34px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 14px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      margin-left: auto;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+      color: var(--gray-400);
+      text-decoration: none;
+      transition: color var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-links li a:hover {
+      color: var(--white);
+      background: rgba(43, 127, 255, 0.1);
+    }
+
+    .nav-links li a.active {
+      color: var(--white);
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    /* Hamburger */
+    #nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      margin-left: auto;
+      background: none;
+      border: none;
+    }
+
+    #nav-toggle span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile nav */
+    @media (max-width: 640px) {
+      #nav-toggle { display: flex; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        flex-direction: column;
+        background: var(--blue-800);
+        border-bottom: 1px solid rgba(43, 127, 255, 0.15);
+        padding: 1rem 1.5rem 1.5rem;
+        gap: 0.5rem;
+        margin-left: 0;
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links li a { font-size: 1rem; padding: 0.6rem 1rem; }
+    }
+
+    /* ============================================================
+       PAGE SECTIONS (show/hide)
+    ============================================================ */
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       SHARED LAYOUT UTILITIES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+    }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--gray-400);
+      max-width: 580px;
+    }
+
+    /* Divider line accent */
+    .line-accent {
+      display: block;
+      width: 52px; height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-top: 1.2rem;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 9px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 22px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(43, 127, 255, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px var(--accent-glow);
+    }
+
+    /* ============================================================
+       HOME PAGE
+    ============================================================ */
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - var(--nav-h));
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1600&fit=crop');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.22) saturate(0.7);
+      z-index: 0;
+    }
+
+    /* Blue geometric overlay */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 80% 50%, rgba(18, 70, 160, 0.38) 0%, transparent 70%),
+        linear-gradient(135deg, rgba(5,13,26,0.85) 40%, rgba(10,22,40,0.6) 100%);
+      z-index: 1;
+    }
+
+    /* Decorative grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(rgba(43,127,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(43,127,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 5rem 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(43, 127, 255, 0.12);
+      border: 1px solid rgba(43, 127, 255, 0.28);
+      border-radius: 40px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--blue-200);
+      margin-bottom: 1.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-badge span { color: var(--accent); }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      max-width: 680px;
+    }
+
+    .hero-headline em {
+      font-style: normal;
+      color: var(--accent);
+      position: relative;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.7;
+      color: var(--gray-400);
+      max-width: 500px;
+      margin-bottom: 2.4rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      background: var(--blue-800);
+      border-top: 1px solid rgba(43, 127, 255, 0.1);
+      border-bottom: 1px solid rgba(43, 127, 255, 0.1);
+      padding: 2rem 0;
+    }
+
+    .stats-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 2.4rem;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--gray-400);
+      margin-top: 0.3rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Home features grid */
+    .features-section {
+      padding: 6rem 0;
+    }
+
+    .features-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--blue-800);
+      border: 1px solid rgba(43, 127, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .feature-card:hover {
+      border-color: rgba(43, 127, 255, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.3), 0 0 0 1px rgba(43,127,255,0.15);
+    }
+
+    .feature-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.1rem;
+      display: block;
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--gray-400);
+    }
+
+    /* Home CTA Banner */
+    .cta-banner {
+      margin: 0 0 6rem;
+    }
+
+    .cta-banner-inner {
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+      border: 1px solid rgba(43, 127, 255, 0.25);
+      border-radius: var(--radius-lg);
+      padding: clamp(2.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner-inner::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(43,127,255,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-banner-text .section-title { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+
+    .cta-banner-text p {
+      color: var(--blue-100);
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    /* ============================================================
+       ABOUT PAGE
+    ============================================================ */
+    .about-hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 3rem 0 6rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card-visual {
+      background: var(--blue-800);
+      border: 1px solid rgba(43, 127, 255, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card-visual::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--blue-200));
+    }
+
+    .about-avatar {
+      width: 72px; height: 72px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .about-card-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .about-card-role {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.4rem;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: rgba(43, 127, 255, 0.1);
+      border: 1px solid rgba(43, 127, 255, 0.2);
+      border-radius: 6px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      color: var(--blue-200);
+      font-weight: 500;
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .value-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .value-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .value-text span {
+      font-size: 0.82rem;
+      color: var(--gray-400);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       SERVICES PAGE
+    ============================================================ */
+    .services-hero {
+      padding: 5rem 0 3rem;
+      text-align: center;
+    }
+
+    .services-hero .section-label,
+    .services-hero .section-title { text-align: center; }
+
+    .services-hero .line-accent { margin: 1.2rem auto 0; }
+
+    .services-hero .section-body {
+      margin: 1.5rem auto 0;
+      text-align: center;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      padding: 3rem 0 2rem;
+    }
+
+    .service-card {
+      background: var(--blue-800);
+      border: 1px solid rgba(43, 127, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover {
+      border-color: rgba(43, 127, 255, 0.35);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.35);
+    }
+
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-emoji {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 1.2rem;
+      line-height: 1;
+    }
+
+    .service-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+
+    .service-card-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--gray-400);
+      margin-bottom: 1.4rem;
+    }
+
+    .service-includes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .service-includes li {
+      font-size: 0.83rem;
+      color: var(--blue-200);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .service-includes li::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      box-shadow: 0 0 6px var(--accent-glow);
+    }
+
+    .process-section {
+      padding: 4rem 0 6rem;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0;
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 10%;
+      width: 80%;
+      height: 1px;
+      background: rgba(43, 127, 255, 0.15);
+    }
+
+    .process-step {
+      text-align: center;
+      padding: 0 1.5rem 2rem;
+      position: relative;
+    }
+
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--blue-800);
+      border: 2px solid rgba(43, 127, 255, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin: 0 auto 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      font-size: 0.83rem;
+      color: var(--gray-400);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 640px) {
+      .process-steps::before { display: none; }
+    }
+
+    /* ============================================================
+       CONTACT PAGE
+    ============================================================ */
+    .contact-hero {
+      padding: 5rem 0 3rem;
+      text-align: center;
+    }
+
+    .contact-hero .line-accent { margin: 1.2rem auto 0; }
+
+    .contact-hero .section-body {
+      margin: 1.5rem auto 0;
+      text-align: center;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding: 3rem 0 6rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-card {
+      background: var(--blue-800);
+      border: 1px solid rgba(43, 127, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-card-icon {
+      font-size: 2.6rem;
+    }
+
+    .contact-card-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-card-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--gray-400);
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem;
+      background: rgba(43, 127, 255, 0.05);
+      border: 1px solid rgba(43, 127, 255, 0.1);
+      border-radius: var(--radius);
+    }
+
+    .contact-detail-icon { font-size: 1.4rem; }
+
+    .contact-detail-info small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-detail-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(43, 127, 255, 0.1);
+      padding: 2.5rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .footer-contact {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-contact a {
+      font-size: 0.83rem;
+      color: var(--gray-400);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color var(--transition);
+    }
+
+    .footer-contact a:hover { color: var(--accent); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--gray-600);
+      width: 100%;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar">
+    <a class="nav-logo" onclick="navigate('home')">
+      <div class="nav-logo-mark">S</div>
+      Stan Design Sites
+    </a>
+
+    <button id="nav-toggle" aria-label="Toggle menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a onclick="navigate('home')"     data-page="home">Home</a></li>
+      <li><a onclick="navigate('about')"    data-page="about">About</a></li>
+      <li><a onclick="navigate('services')" data-page="services">Services</a></li>
+      <li><a onclick="navigate('contact')"  data-page="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================
+       PAGE: HOME
+  ============================================================ -->
+  <section id="page-home" class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-grid"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">📍 <span>Fourways, Johannesburg</span> — Website Design Studio</div>
+        <h1 class="hero-headline">
+          Websites that<br/><em>work as hard</em><br/>as you do.
+        </h1>
+        <p class="hero-sub">
+          Stan Design Sites crafts professional, results-driven websites for businesses of every size — from local startups to established enterprises.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="navigate('contact')">
+            <!-- Phone SVG -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.02 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+            Get In Touch
+          </button>
+          <button class="btn btn-outline" onclick="navigate('services')">
+            View Services
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Custom Designs</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">📱</div>
+            <div class="stat-label">Mobile-First</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Fast</div>
+            <div class="stat-label">Turnaround</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">⚡</div>
+            <div class="stat-label">Optimised Sites</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features-section">
+      <div class="container">
+        <div class="features-intro">
+          <div>
+            <p class="section-label">Why Choose Us</p>
+            <h2 class="section-title">Built for<br/>real results.</h2>
+            <span class="line-accent"></span>
+          </div>
+          <p class="section-body" style="max-width:360px;">Every website we build is tailored to your business goals — not copy-pasted from a template.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <span class="feature-icon">🎨</span>
+            <div class="feature-title">Custom Visual Design</div>
+            <p class="feature-desc">Every pixel is crafted to reflect your brand identity — unique, professional, and memorable.</p>
+          </div>
+          <div class="feature-card reveal">
+            <span class="feature-icon">📱</span>
+            <div class="feature-title">Fully Responsive</div>
+            <p class="feature-desc">Your site will look stunning on every device — phone, tablet, or desktop — without compromise.</p>
+          </div>
+          <div class="feature-card reveal">
+            <span class="feature-icon">⚡</span>
+            <div class="feature-title">Fast & Optimised</div>
+            <p class="feature-desc">Performance-first builds that load quickly and keep visitors engaged from the first second.</p>
+          </div>
+          <div class="feature-card reveal">
+            <span class="feature-icon">🔍</span>
+            <div class="feature-title">SEO Ready</div>
+            <p class="feature-desc">Clean code and smart structure help search engines find and rank your business online.</p>
+          </div>
+          <div class="feature-card reveal">
+            <span class="feature-icon">🛡️</span>
+            <div class="feature-title">Secure & Reliable</div>
+            <p class="feature-desc">Websites built with best practices for security, stability, and long-term dependability.</p>
+          </div>
+          <div class="feature-card reveal">
+            <span class="feature-icon">🤝</span>
+            <div class="feature-title">Ongoing Support</div>
+            <p class="feature-desc">We're here after launch — available to help update, maintain, and grow your site over time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="cta-banner">
+      <div class="container">
+        <div class="cta-banner-inner">
+          <div class="cta-banner-text">
+            <h2 class="section-title">Ready to build something great?</h2>
+            <p>Let's talk about your project. No pressure, just possibilities.</p>
+          </div>
+          <button class="btn btn-primary" onclick="navigate('contact')">
+            Start Now
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       PAGE: ABOUT
+  ============================================================ -->
+  <section id="page-about" class="page">
+    <div class="container">
+      <div class="about-hero reveal">
+        <p class="section-label">About Us</p>
+        <h1 class="section-title">Design with<br/>purpose.</h1>
+        <span class="line-accent"></span>
+        <p class="section-body" style="margin-top:1.4rem;">
+          Stan Design Sites is a website design studio based in Fourways, Johannesburg. We help businesses — from local shops to growing enterprises — build a strong, professional online presence.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Visual card -->
+        <div class="about-visual reveal">
+          <div class="about-card-visual">
+            <div class="about-avatar">👨‍💻</div>
+            <div class="about-card-name">Stan</div>
+            <div class="about-card-role">Founder & Web Designer</div>
+            <p style="font-size:0.9rem; color:var(--gray-400); line-height:1.7; margin-bottom:1.4rem;">
+              Passionate about building websites that are not just visually stunning, but strategically designed to help businesses grow and convert visitors into customers.
+            </p>
+            <div class="about-tags">
+              <span class="tag">Web Design</span>
+              <span class="tag">UI/UX</span>
+              <span class="tag">Responsive</span>
+              <span class="tag">SEO</span>
+              <span class="tag">Fourways</span>
+              <span class="tag">Johannesburg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Values -->
+        <div class="reveal">
+          <p class="section-label">Our Values</p>
+          <h2 class="section-title" style="font-size:clamp(1.6rem, 3.5vw, 2.4rem);">What drives us every day.</h2>
+          <span class="line-accent"></span>
+          <p style="font-size:0.95rem; color:var(--gray-400); line-height:1.75; margin:1.4rem 0 2rem;">
+            From the first conversation to the final launch, we pour care and craft into every project — no matter the size of your business.
+          </p>
+
+          <div class="about-values">
+            <div class="value-item">
+              <span class="value-icon">🎯</span>
+              <div class="value-text">
+                <strong>Purpose-Led</strong>
+                <span>Every design decision is intentional and goal-driven.</span>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-icon">🔬</span>
+              <div class="value-text">
+                <strong>Detail-Obsessed</strong>
+                <span>We sweat the small stuff so your brand shines.</span>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-icon">🌍</span>
+              <div class="value-text">
+                <strong>Local Expertise</strong>
+                <span>We understand the South African market inside out.</span>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-icon">💬</span>
+              <div class="value-text">
+                <strong>Clear Communication</strong>
+                <span>No jargon — just honest, friendly updates throughout.</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:2.5rem;">
+            <button class="btn btn-primary" onclick="navigate('contact')">Work With Us</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: SERVICES
+  ============================================================ -->
+  <section id="page-services" class="page">
+    <div class="container">
+
+      <div class="services-hero reveal">
+        <p class="section-label">What We Do</p>
+        <h1 class="section-title">Our Services</h1>
+        <span class="line-accent"></span>
+        <p class="section-body">
+          We design and build websites for businesses of every size — from a simple one-pager to a fully featured multi-page site.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card reveal">
+          <span class="service-emoji">🖥️</span>
+          <div class="service-card-title">Business Websites</div>
+          <p class="service-card-desc">A powerful online home for your business — clean, credible, and built to convert visitors into customers.</p>
+          <ul class="service-includes">
+            <li>Custom layout & branding</li>
+            <li>Mobile-responsive design</li>
+            <li>Contact & location pages</li>
+            <li>Google Maps integration</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card reveal">
+          <span class="service-emoji">🛒</span>
+          <div class="service-card-title">E-Commerce Sites</div>
+          <p class="service-card-desc">Sell your products online with a beautifully designed store that makes shopping effortless.</p>
+          <ul class="service-includes">
+            <li>Product listings & gallery</li>
+            <li>Shopping cart & checkout</li>
+            <li>Payment gateway setup</li>
+            <li>Inventory management</li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card reveal">
+          <span class="service-emoji">📄</span>
+          <div class="service-card-title">Landing Pages</div>
+          <p class="service-card-desc">Single-purpose, high-converting pages for campaigns, launches, and lead generation.</p>
+          <ul class="service-includes">
+            <li>Clear call-to-action focus</li>
+            <li>Fast loading performance</li>
+            <li>Lead capture optimised</li>
+            <li>Campaign-ready design</li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card reveal">
+          <span class="service-emoji">✏️</span>
+          <div class="service-card-title">Redesigns & Revamps</div>
+          <p class="service-card-desc">Have an outdated site? We modernise and refresh existing websites to bring them up to today's standards.</p>
+          <ul class="service-includes">
+            <li>Modern UI overhaul</li>
+            <li>Speed & performance boost</li>
+            <li>Improved navigation</li>
+            <li>Fresh brand alignment</li>
+          </ul>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="service-card reveal">
+          <span class="service-emoji">🔍</span>
+          <div class="service-card-title">SEO Optimisation</div>
+          <p class="service-card-desc">Get found on Google. We build sites with SEO best practices baked in from the very start.</p>
+          <ul class="service-includes">
+            <li>On-page SEO setup</li>
+            <li>Meta tags & structure</li>
+            <li>Image optimisation</li>
+            <li>Sitemap & robots.txt</li>
+          </ul>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="service-card reveal">
+          <span class="service-emoji">🛠️</span>
+          <div class="service-card-title">Maintenance & Support</div>
+          <p class="service-card-desc">Keep your site updated, secure, and running smoothly with our ongoing support packages.</p>
+          <ul class="service-includes">
+            <li>Content updates</li>
+            <li>Security monitoring</li>
+            <li>Backups & recovery</li>
+            <li>Technical support</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Process -->
+      <div class="process-section reveal">
+        <p class="section-label">How It Works</p>
+        <h2 class="section-title">Our simple process.</h2>
+        <span class="line-accent"></span>
+
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="step-num">01</div>
+            <div class="step-title">Discovery</div>
+            <p class="step-desc">We learn about your business, goals, and vision through a relaxed chat.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02</div>
+            <div class="step-title">Design</div>
+            <p class="step-desc">We craft a custom design that reflects your brand and impresses your audience.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03</div>
+            <div class="step-title">Build</div>
+            <p class="step-desc">Your site is developed with clean, fast, and reliable code.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">04</div>
+            <div class="step-title">Launch</div>
+            <p class="step-desc">We go live and make sure everything is perfect before handing over to you.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: CONTACT
+  ============================================================ -->
+  <section id="page-contact" class="page">
+    <div class="container">
+
+      <div class="contact-hero reveal">
+        <p class="section-label">Get In Touch</p>
+        <h1 class="section-title">Let's build<br/>your website.</h1>
+        <span class="line-accent"></span>
+        <p class="section-body">
+          Ready to take your business online? Reach out directly — we'd love to hear about your project and explore how we can help.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Call -->
+        <div class="contact-card reveal">
+          <div class="contact-card-icon">📞</div>
+          <div>
+            <div class="contact-card-label">Phone</div>
+            <div class="contact-card-title">Give us a call</div>
+            <p class="contact-card-desc">Prefer to talk? Call us directly and we'll discuss your project right away. Available during business hours.</p>
+          </div>
+          <a href="tel:0719685781" class="btn btn-primary" style="align-self:flex-start;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.02 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+            Call 071 968 5781
+          </a>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-card reveal">
+          <div class="contact-card-icon">📧</div>
+          <div>
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-title">Send us an email</div>
+            <p class="contact-card-desc">Not a phone person? Drop us an email and we'll get back to you as soon as possible.</p>
+          </div>
+          <a href="mailto:standesignsites@gmail.com" class="btn btn-primary" style="align-self:flex-start;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            Email Us
+          </a>
+        </div>
+
+        <!-- Location -->
+        <div class="contact-card reveal">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <div class="contact-card-label">Location</div>
+            <div class="contact-card-title">Service Area</div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon">🏢</span>
+            <div class="contact-detail-info">
+              <small>Studio Address</small>
+              <strong>Fourways Crossing Shopping Centre</strong>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon">🌍</span>
+            <div class="contact-detail-info">
+              <small>Service Area</small>
+              <strong>Johannesburg & Surrounding Areas</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hours / Extra info -->
+        <div class="contact-card reveal">
+          <div class="contact-card-icon">⏰</div>
+          <div>
+            <div class="contact-card-label">Availability</div>
+            <div class="contact-card-title">Business Hours</div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon">📅</span>
+            <div class="contact-detail-info">
+              <small>Weekdays</small>
+              <strong>Mon – Fri: 8:00 AM – 5:00 PM</strong>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon">🗓️</span>
+            <div class="contact-detail-info">
+              <small>Weekends</small>
+              <strong>Sat: 9:00 AM – 1:00 PM</strong>
+            </div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--gray-400); line-height:1.55;">
+            WhatsApp messages welcome any time — we'll reply as soon as we're available.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-logo-mark">S</div>
+          Stan Design Sites
+        </div>
+        <div class="footer-contact">
+          <a href="tel:0719685781">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.02 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+            071 968 5781
+          </a>
+          <a href="mailto:standesignsites@gmail.com">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            standesignsites@gmail.com
+          </a>
+          <a href="#">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Fourways Crossing, JHB
+          </a>
+        </div>
+        <p class="footer-copy">© <span id="year"></span> Stan Design Sites. All rights reserved. Fourways, Johannesburg.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- Year ---- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---- Page routing ---- */
+    const pages = ['home', 'about', 'services', 'contact'];
+    const pathMap = {
+      '/': 'home', '/home': 'home',
+      '/about': 'about',
+      '/services': 'services',
+      '/contact': 'contact'
+    };
+
+    let currentPage = 'home';
+    let historySupported = false;
+
+    function navigate(pageId, pushState = true) {
+      if (!pages.includes(pageId)) pageId = 'home';
+
+      // Hide all pages
+      pages.forEach(id => {
+        const el = document.getElementById('page-' + id);
+        if (el) el.classList.remove('active');
+      });
+
+      // Show target page
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      // Update nav active state
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === pageId);
+      });
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      currentPage = pageId;
+
+      // Close mobile menu
+      document.getElementById('nav-links').classList.remove('open');
+
+      // Update URL if supported
+      if (historySupported && pushState) {
+        try {
+          const path = pageId === 'home' ? '/' : '/' + pageId;
+          history.pushState({ page: pageId }, '', path);
+        } catch (e) {
+          // Silent fail — local file or sandboxed environment
+        }
+      }
+
+      // Trigger scroll reveal
+      setTimeout(revealVisible, 80);
+    }
+
+    // Check history support
+    try {
+      history.pushState({ page: 'home' }, '', window.location.pathname || '/');
+      historySupported = true;
+      history.replaceState({ page: 'home' }, '', window.location.pathname || '/');
+    } catch (e) {
+      historySupported = false;
+    }
+
+    // Popstate (back/forward buttons)
+    window.addEventListener('popstate', function(e) {
+      if (e.state && e.state.page) {
+        navigate(e.state.page, false);
+      }
+    });
+
+    // On load: try to read pathname
+    (function() {
+      let startPage = 'home';
+      try {
+        const path = window.location.pathname;
+        if (path && pathMap[path]) {
+          startPage = pathMap[path];
+        }
+      } catch(e) {}
+      navigate(startPage, false);
+    })();
+
+    /* ---- Mobile menu toggle ---- */
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('open');
+    }
+
+    /* ---- Scroll reveal ---- */
+    function revealVisible() {
+      const reveals = document.querySelectorAll('.page.active .reveal');
+      reveals.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 60) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealVisible, { passive: true });
+    window.addEventListener('resize', revealVisible, { passive: true });
+  </script>
+
+</body>
+</html>
